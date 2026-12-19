@@ -1,0 +1,21 @@
+{
+  "name": "Fine Esthetic Crochet",
+  "short_name": "Fine Esthetic",
+  "description": "Bespoke handmade, made-to-measure crochet atelier. Curate your yarn shades and request a private quote via WhatsApp.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#1F1815",
+  "icons": [
+    {
+      "src": "/images/hero-lookbook.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/images/hero-lookbook.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
