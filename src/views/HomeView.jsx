@@ -8,6 +8,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { BRAND, ORDER_POLICIES, PRODUCTS, YARN_COLORS } from '../data/catalog';
+import ProductMedia from '../components/ProductMedia';
 
 const POLICY_ICONS = {
   quote: MessageCircle,
@@ -17,6 +18,7 @@ const POLICY_ICONS = {
 
 export default function HomeView({ onNavigate, onOpenTailor }) {
   const featured = PRODUCTS.slice(0, 4);
+  const crownJewel = PRODUCTS.find((p) => p.isCouture);
 
   return (
     <div className="view-enter">
@@ -166,6 +168,133 @@ export default function HomeView({ onNavigate, onOpenTailor }) {
           ))}
         </div>
       </section>
+
+      {/* Atelier Red-Carpet Showroom — Piece #25 Crown Jewel */}
+      {crownJewel && (
+        <section className="relative overflow-hidden bg-[#120E0C] py-14 text-[#FAF6F0] sm:py-20">
+          {/* Subtle warm champagne spotlight glow */}
+          <div className="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[#C9A66B]/12 blur-3xl" />
+          <div className="pointer-events-none absolute right-0 bottom-0 h-80 w-80 rounded-full bg-[#8C3B47]/10 blur-3xl" />
+
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-col items-start justify-between gap-3 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
+              <div>
+                <p className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.26em] text-[#D8BA82] uppercase sm:text-[11px]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>The Red-Carpet Showroom · Private Commission</span>
+                </p>
+                <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#FAF6F0] sm:text-5xl">
+                  {crownJewel.name}
+                </h2>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8BA82]/35 bg-[#D8BA82]/10 px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#E8CFA0] uppercase">
+                <Clock className="h-3.5 w-3.5" />
+                {crownJewel.turnaround}
+              </span>
+            </div>
+
+            <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              {/* Spotlight Pedestal Image */}
+              <div className="lg:col-span-6">
+                <div className="relative overflow-hidden rounded-3xl border border-[#D8BA82]/30 bg-gradient-to-b from-[#201916] to-[#120E0C] p-2.5 shadow-[0_30px_90px_rgba(0,0,0,0.65)]">
+                  <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-[#1A1412]">
+                    <ProductMedia
+                      src={crownJewel.image}
+                      alt={crownJewel.name}
+                      primaryColorId={crownJewel.defaultPrimary}
+                      trimColorId={crownJewel.defaultTrim}
+                      supportsTrim={crownJewel.supportsTrimColor}
+                      className="h-full w-full object-cover object-center"
+                    />
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between px-2 pb-1 text-[10px] tracking-[0.18em] text-[#C8B8A8] uppercase">
+                    <span>Archive No. 25</span>
+                    <span className="text-[#D8BA82]">Hand-Beaded &amp; Crocheted</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Couture Story & Dossier */}
+              <div className="space-y-6 lg:col-span-6">
+                <p className="font-serif text-xl italic leading-relaxed text-[#E9DACB] sm:text-2xl">
+                  “Sculpted stitch by stitch, weighted with luminous hand-sewn
+                  beading, and built for the moment every lens turns.”
+                </p>
+
+                <p className="text-sm leading-relaxed text-[#C8B8A8]">
+                  {crownJewel.description}
+                </p>
+
+                {/* Craftsmanship Pillars */}
+                <div className="grid grid-cols-3 gap-3 border-y border-white/10 py-5">
+                  <div>
+                    <p className="font-serif text-2xl font-semibold text-[#E8CFA0] sm:text-3xl">
+                      8 Wks
+                    </p>
+                    <p className="mt-0.5 text-[10px] tracking-[0.14em] text-[#B09F90] uppercase">
+                      Creation Time
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-serif text-2xl font-semibold text-[#E8CFA0] sm:text-3xl">
+                      Beads
+                    </p>
+                    <p className="mt-0.5 text-[10px] tracking-[0.14em] text-[#B09F90] uppercase">
+                      &amp; Fine Yarn
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-serif text-2xl font-semibold text-[#E8CFA0] sm:text-3xl">
+                      1 of 1
+                    </p>
+                    <p className="mt-0.5 text-[10px] tracking-[0.14em] text-[#B09F90] uppercase">
+                      Private Slot
+                    </p>
+                  </div>
+                </div>
+
+                <ul className="space-y-2 text-xs text-[#DFD2C5]">
+                  {crownJewel.details.map((line) => (
+                    <li key={line} className="flex items-start gap-2.5">
+                      <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D8BA82]" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenTailor(
+                        crownJewel,
+                        crownJewel.defaultPrimary,
+                        crownJewel.defaultTrim
+                      )
+                    }
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#D8BA82] px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#14100E] uppercase shadow-lg transition hover:bg-[#E8CFA0] active:scale-[0.98] cursor-pointer"
+                  >
+                    <span>Reserve Private Consultation</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+
+                  <a
+                    href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
+                      `*FINE ESTHETIC CROCHET — PRIVATE COUTURE SHOWROOM*\nHello, I would like to inquire privately about *${crownJewel.name}* (2-month bespoke commission).`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#D8BA82]/50 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#E8CFA0] uppercase transition hover:bg-[#D8BA82]/10 active:scale-[0.98]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Concierge Direct</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Simple Commission Policies (A6) */}
       <section className="border-y border-[#E4D8CB] bg-white py-10 sm:py-14">
