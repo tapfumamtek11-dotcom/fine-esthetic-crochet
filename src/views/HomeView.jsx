@@ -67,38 +67,25 @@ export default function HomeView({ onNavigate, onOpenTailor }) {
             </div>
           </div>
 
-          {/* Lookbook Image */}
+          {/* Brand Emblem Showcase */}
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-3xl border border-[#E4D8CB] bg-white p-2 shadow-xl sm:p-2.5">
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-[#F1E9DF]">
+            <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-[#E4D8CB] bg-[#FAF6F0] p-3 shadow-xl sm:max-w-lg sm:p-4 lg:ml-auto lg:mr-0">
+              <div className="aspect-square overflow-hidden rounded-2xl border border-[#EFE6DC] bg-[#FAF6F0]">
                 <img
                   src={BRAND.heroImage}
-                  alt="Fine Esthetic Crochet handmade editorial lookbook"
-                  className="h-full w-full object-cover object-center"
+                  alt="Fine Esthetic Crochet monogram emblem"
+                  className="h-full w-full object-contain object-center"
                 />
               </div>
 
-              <div className="mt-2.5 flex items-center justify-between gap-3 rounded-2xl bg-[#FAF6F0] px-4 py-3 sm:absolute sm:right-5 sm:bottom-5 sm:left-5 sm:mt-0 sm:bg-white/94 sm:backdrop-blur-md sm:shadow-lg">
-                <div className="min-w-0">
-                  <p className="text-[10px] font-semibold tracking-[0.16em] text-[#A65E69] uppercase">
-                    Signature Look · 7–12 days
-                  </p>
-                  <p className="truncate font-serif text-lg font-semibold text-[#1F1815]">
-                    Tie-Front Top &amp; Skirt Set
-                  </p>
-                </div>
+              <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-white/90 px-4 py-2.5 text-[10px] tracking-[0.18em] text-[#5E4F47] uppercase">
+                <span>Est. Harare · Bespoke Atelier</span>
                 <button
                   type="button"
-                  onClick={() =>
-                    onOpenTailor(
-                      PRODUCTS[0],
-                      PRODUCTS[0].defaultPrimary,
-                      PRODUCTS[0].defaultTrim
-                    )
-                  }
-                  className="min-h-[38px] shrink-0 rounded-full bg-[#1F1815] px-4 py-2 text-[10px] font-semibold tracking-[0.14em] text-white uppercase transition hover:bg-[#A65E69] active:scale-95 cursor-pointer"
+                  onClick={() => onNavigate('shop')}
+                  className="font-semibold text-[#1F1815] transition hover:text-[#A65E69] cursor-pointer"
                 >
-                  Tailor
+                  25 Pieces →
                 </button>
               </div>
             </div>
