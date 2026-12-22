@@ -14,6 +14,7 @@ import {
   ShoppingBag,
 } from 'lucide-react';
 import { BRAND, TIMELINE_OPTIONS, getColorById } from '../data/catalog';
+import ProductMedia from '../components/ProductMedia';
 import {
   buildWhatsAppUrl,
   formatOrderInquiryMessage,
@@ -127,11 +128,17 @@ export default function BagView({
                 key={item.lineId}
                 className="flex gap-3.5 rounded-2xl border border-[#E4D8CB] bg-white p-3.5 shadow-xs sm:p-4"
               >
-                <img
-                  src={item.image}
-                  alt={item.productName}
-                  className="h-24 w-20 shrink-0 rounded-xl bg-[#F1E9DF] object-cover sm:h-28 sm:w-24"
-                />
+                <div className="h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-[#F1E9DF] sm:h-28 sm:w-24">
+                  <ProductMedia
+                    src={item.image}
+                    alt={item.productName}
+                    primaryColorId={item.primaryColorId}
+                    trimColorId={item.trimColorId}
+                    supportsTrim={item.supportsTrimColor}
+                    showPendingLabel={false}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
                 <div className="flex min-w-0 flex-1 flex-col justify-between">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">

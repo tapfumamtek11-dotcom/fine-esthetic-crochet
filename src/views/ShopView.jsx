@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search, Clock, SlidersHorizontal, Plus, Check } from 'lucide-react';
 import { CATEGORIES, PRODUCTS, getColorById } from '../data/catalog';
 import SwatchPairingCard from '../components/SwatchPairingCard';
+import ProductMedia from '../components/ProductMedia';
 
 function ShopCard({ product, onOpenTailor, onQuickReserve }) {
   const [primary, setPrimary] = useState(product.defaultPrimary);
@@ -39,11 +40,13 @@ function ShopCard({ product, onOpenTailor, onQuickReserve }) {
         onClick={() => onOpenTailor(product, primary, trim)}
         className="relative aspect-[4/5] w-full cursor-pointer overflow-hidden bg-[#F1E9DF]"
       >
-        <img
+        <ProductMedia
           src={product.image}
           alt={product.name}
+          primaryColorId={primary}
+          trimColorId={trim}
+          supportsTrim={product.supportsTrimColor}
           className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
-          loading="lazy"
         />
 
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
