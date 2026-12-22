@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { getColorById } from '../data/catalog';
 import SwatchPairingCard from './SwatchPairingCard';
+import ProductMedia from './ProductMedia';
 import {
   buildWhatsAppUrl,
   formatSingleItemWhatsAppMessage,
@@ -116,9 +117,12 @@ export default function TailorSheet({
           {/* Left: Studio Photo & Live Dual-Swatch Pairing Card */}
           <div className="flex flex-col bg-[#F1E9DF] md:col-span-5 md:min-h-0 md:overflow-hidden md:border-r md:border-[#E4D8CB]">
             <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] md:aspect-auto md:min-h-0 md:flex-1">
-              <img
+              <ProductMedia
                 src={product.image}
                 alt={product.name}
+                primaryColorId={primaryColorId}
+                trimColorId={trimColorId}
+                supportsTrim={product.supportsTrimColor}
                 className="h-full w-full object-cover object-center"
               />
               <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#1F1815]/85 px-2.5 py-1 text-[10px] font-medium text-[#FAF6F0] backdrop-blur-sm">
