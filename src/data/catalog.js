@@ -8,7 +8,7 @@ export const BRAND = {
   whatsappNumber: '263779143726',
   whatsappDisplay: '077 914 3726',
   locationNote: 'Handcrafted in Harare · Pickup & Courier Available',
-  heroImage: '/images/hero-lookbook.jpg',
+  heroImage: '/images/brand-logo.jpg',
 };
 
 export const ORDER_POLICIES = [
